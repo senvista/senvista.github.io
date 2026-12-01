@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NineToFit: Calorie tracker for lunch at work | SENVISTA</title>
+<meta name="description" content="NineToFit is a calorie tracker for the workday. Find nearby restaurants with picks that fit your calories, snap a meal for an AI estimate, and read a menu when there's no nutrition info. Free on Google Play. Support and contact: app@senvista.ai.">
+<link rel="canonical" href="https://senvista.github.io/ninetofit/">
+<meta name="theme-color" content="#FFF7EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NineToFit">
+<meta property="og:url" content="https://senvista.github.io/ninetofit/">
+<meta property="og:title" content="NineToFit: Calorie tracker for lunch at work">
+<meta property="og:description" content="Find nearby restaurants with picks that fit your calories, snap a meal for an AI estimate, and read a menu when there's no nutrition info. Free on Google Play.">
+<meta property="og:image" content="https://senvista.github.io/ninetofit/assets/app-icon-512.png">
+<meta property="og:image:alt" content="NineToFit app icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NineToFit: Calorie tracker for lunch at work">
+<meta name="twitter:description" content="Find nearby restaurants with picks that fit your calories, snap a meal for an AI estimate, and read a menu when there's no nutrition info. Free on Google Play.">
+<link rel="icon" href="/ninetofit/assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="/ninetofit/assets/app-icon-192.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "NineToFit",
+  "url": "https://senvista.github.io/ninetofit/",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "installUrl": "https://play.google.com/store/apps/details?id=ai.senvista.ninetofit",
+  "sameAs": ["https://play.google.com/store/apps/details?id=ai.senvista.ninetofit"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "SENVISTA LLC", "url": "https://senvista.ai/", "email": "app@senvista.ai" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+<style>
+:root{
+  --cream:#FFF7EE; --paper:#FFFFFF; --ink:#1F1534; --ink-2:#4A4160; --line:#EADFD2; --orange-text:#C2410C;
+  --tangerine:#FF6A3D; --on-tangerine:#2A1203; --mark:#FFE6A8; --grape:#7B5CFF; --mint:#14B8A6;
+  --sky:#3BA6FF; --sun:#FFC531;
+  --peach:#FFEFE2; --tan-tint:#FFE7DA; --grape-tint:#EEE9FF; --grape-deep:#5B3FD6; --mint-tint:#DAF5F0; --mint-deep:#0F766E;
+  --sun-tint:#FFF1CC; --sun-deep:#8A5A00; --sky-tint:#E1F0FF; --sky-deep:#1D5FA8;
+  --night:#1F1534; --night-2:#2C2147; --on-night:#FFF7EE; --on-night-2:#E6DEF0;
+  --grad:linear-gradient(135deg,#FFB547 0%,#FF6A3D 52%,#FF4F7B 100%);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;background:#FFF7EE}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.65 Onest,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-wrap:break-word}
+img{max-width:100%}
+a{color:var(--orange-text);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,.shots:focus-visible{outline:3px solid var(--grape);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#FFFFFF;padding:8px 14px;border-radius:8px;z-index:5}
+.skip:focus{left:16px}
+
+/* Site frame (shared with the privacy page) */
+.site{background:var(--paper);border-bottom:1px solid var(--line)}
+.site .in{max-width:1080px;margin:0 auto;padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#14171C;text-decoration:none;font:800 1.0625rem/1 Outfit,sans-serif;letter-spacing:.08em}
+.brand .bm{width:40px;height:40px;flex:none}
+.brand .bw{display:block;height:14.4px;width:107.27px;flex:none;overflow:visible}
+@media (max-width:599px){.brand{gap:8px}.brand .bm{width:36px;height:36px}.brand .bw{height:13px;width:96.84px}}
+@media (forced-colors:active){.brand svg path{fill:LinkText}}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:.9375rem;color:var(--ink-2)}
+.crumb img{width:24px;height:24px;border-radius:6px}
+.crumb [aria-current]{color:var(--ink);font-weight:600}
+.top-nav{margin-left:auto;display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.9375rem}
+.top-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500;text-decoration:none}
+.top-nav a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Shared type */
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h2{font:700 clamp(1.875rem,3.4vw,2.5rem)/1.12 Outfit,sans-serif;letter-spacing:-.015em;margin:0 0 32px}
+h3{font:700 1.3125rem/1.3 Outfit,sans-serif;margin:0 0 8px}
+p{margin:0 0 1em;text-wrap:pretty}
+.nw{white-space:nowrap}
+.section{padding-block:clamp(56px,8vw,96px)}
+.sub{margin:-18px 0 32px;color:var(--ink-2);font-size:1.125rem;max-width:40em}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,64px) clamp(48px,7vw,80px);background:
+  radial-gradient(42rem 26rem at 88% 12%,#FFF0C9 0%,rgba(255,240,201,0) 70%),
+  radial-gradient(22rem 14rem at 6% 8%,#FFE9DC 0%,rgba(255,233,220,0) 72%),
+  #FFF7EE}
+@supports (overflow:clip){.hero{overflow:visible;overflow-x:clip}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px;align-items:center}
+.app-icon{display:block;width:84px;height:84px;border-radius:21px;margin:0 0 26px;box-shadow:0 14px 28px -12px rgba(194,65,12,.55)}
+h1{font:800 clamp(2.5rem,5.4vw,4.125rem)/1.02 Outfit,sans-serif;letter-spacing:-.025em;margin:0 0 22px}
+h1 .accent{color:var(--orange-text)}
+.lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);max-width:33em;margin:0 0 30px}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0}
+.get .note{font-size:.9375rem;color:var(--ink-2)}
+.soon{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:9px 20px 9px 16px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;font-size:1rem;line-height:1.35;box-shadow:inset 0 0 0 1.5px var(--line),0 10px 22px -14px rgba(31,21,52,.4)}
+.soon .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tangerine);box-shadow:0 0 0 4px #FFE0D3}
+.hero-links{margin:18px 0 0;font-size:.9375rem;color:var(--ink-2)}
+.hero-links a{color:var(--ink);font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero-art{position:relative;display:grid;place-items:center;padding-block:8px}
+.plate{position:absolute;left:50%;top:50%;width:min(470px,100%);height:auto;transform:translate(-50%,-50%)}
+
+/* Phone frame */
+.phone{position:relative;width:min(284px,72vw);padding:9px;border-radius:46px;background:#1F1534;box-shadow:inset 0 0 0 1.5px #3B2F5C,0 44px 64px -34px rgba(31,21,52,.6),0 18px 30px -22px rgba(31,21,52,.45)}
+.screen{position:relative;overflow:hidden;border-radius:37px;aspect-ratio:712/1531;background:#18131F}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--tangerine);color:var(--on-tangerine);font-weight:700;font-size:1.0625rem;line-height:1.2;text-decoration:none;box-shadow:0 12px 24px -14px rgba(255,106,61,.9)}
+.btn:hover{background:#FF7D55;text-decoration:none}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Features */
+.section.features{padding-top:clamp(44px,5.5vw,72px)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--paper);border-radius:24px;padding:28px 26px 28px;box-shadow:inset 0 0 0 1px var(--line),0 18px 36px -30px rgba(31,21,52,.45)}
+.ico{display:grid;place-items:center;width:60px;height:60px;border-radius:18px;margin:0 0 20px}
+.ico svg{width:34px;height:34px}
+.ico-tan{background:var(--tan-tint);color:var(--orange-text)}
+.ico-grape{background:var(--grape-tint);color:var(--grape-deep)}
+.ico-mint{background:var(--mint-tint);color:var(--mint-deep)}
+.ico-sun{background:var(--sun-tint);color:var(--sun-deep)}
+.ico-sky{background:var(--sky-tint);color:var(--sky-deep)}
+.card p{margin:0;color:var(--ink-2)}
+.card p + p{margin-top:.6em}
+.tag{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--grape-tint);color:var(--grape-deep);font:700 .75rem/1.6 Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:.25em;white-space:nowrap}
+
+/* How it works */
+.how{background:var(--peach);border-block:1px solid #F5E1CF}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:step}
+.steps li{position:relative;counter-increment:step;padding-top:76px}
+.steps li::before{content:counter(step);position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;background:var(--grad);color:var(--on-tangerine);font:800 1.5rem/56px Outfit,sans-serif;text-align:center;box-shadow:0 10px 20px -10px rgba(255,79,123,.7)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:27px;left:72px;right:-16px;border-top:2px dashed #E7B596}
+.steps p{margin:0;color:var(--ink-2);max-width:30em}
+.steps strong{display:block;margin:0 0 6px;font:700 1.3125rem/1.3 Outfit,sans-serif;color:var(--ink)}
+
+/* Screenshots */
+.screens{padding-block:clamp(48px,7vw,80px) clamp(24px,4vw,40px)}
+.screens h2{margin-bottom:12px}
+.screens .sub{margin:0}
+.shots{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#D9C7B6 transparent;padding-block:24px 40px}
+.shots:focus-visible{outline-offset:-3px;border-radius:12px}
+.shot-list{list-style:none;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:24px;width:max-content}
+.shot-list li{flex:none;width:244px;scroll-snap-align:center}
+.shot-list .phone{width:244px;border-radius:40px;padding:8px;box-shadow:inset 0 0 0 1.5px #3B2F5C,0 22px 30px -22px rgba(31,21,52,.55)}
+.shot-list .screen{border-radius:32px;aspect-ratio:712/1440}
+.shot-list .cap{margin:14px 4px 0;font-size:.9375rem;line-height:1.45;color:var(--ink-2)}
+.shot-list .cap strong{display:block;color:var(--ink);font-weight:600}
+
+/* Private by design */
+.private{position:relative;overflow:hidden;background:
+  radial-gradient(34rem 24rem at 12% 50%,#2E2250 0%,rgba(46,34,80,0) 70%),
+  #1F1534;color:var(--on-night)}
+.private-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.private-art{display:block;width:min(300px,100%);height:auto;margin:0 auto}
+.private h2{color:var(--on-night);margin-bottom:18px}
+.private ul{margin:0;padding-left:1.2em;color:var(--on-night-2);font-size:clamp(1.0625rem,1.5vw,1.1875rem);line-height:1.6;max-width:36em}
+.private li{margin:.35em 0}
+.private li::marker{color:var(--tangerine)}
+.private .cta{margin:28px 0 0}
+.private .btn:focus-visible{outline-color:var(--sun);outline-offset:3px;border-radius:999px}
+
+/* Pricing */
+.price-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px 48px;align-items:start;background:var(--paper);border-radius:28px;padding:clamp(26px,4vw,44px);box-shadow:inset 0 0 0 1px var(--line),0 22px 44px -36px rgba(31,21,52,.5)}
+.price-lead{margin:0 0 14px;font:800 clamp(2.125rem,4.4vw,3rem)/1.08 Outfit,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.price-lead strong{font-weight:800;background:linear-gradient(transparent 64%,#FFDF85 64%,#FFDF85 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.price-free{margin:0;color:var(--ink-2)}
+.plans{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px;padding:0;list-style:none}
+.plans li{flex:1 1 150px;padding:14px 18px;border-radius:18px;background:var(--peach);box-shadow:inset 0 0 0 1px #F5E1CF}
+.plans .amt{display:block;font:800 1.75rem/1.1 Outfit,sans-serif;color:var(--ink)}
+.plans .per{color:var(--ink-2);font-size:.9375rem}
+.price-body p{margin:0 0 .8em}
+.price-body ul{margin:0 0 1em;padding-left:1.2em}
+.price-body li{margin:.3em 0}
+.price-body li::marker{color:var(--tangerine)}
+.price-body .note{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#FFF4D9;color:var(--ink-2);font-size:1rem;line-height:1.55;box-shadow:inset 3px 0 0 var(--sun)}
+
+/* Support */
+.support{background:var(--paper);border-top:1px solid var(--line)}
+.support-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:start}
+.contact-card{position:sticky;top:16px;background:var(--peach);border-radius:24px;padding:26px 24px;box-shadow:inset 0 0 0 1px #F5E1CF}
+.contact-card h3{margin-bottom:10px}
+.contact-card p{color:var(--ink-2);margin-bottom:.9em}
+.contact-card .btn{margin:4px 0 16px;max-width:100%}
+.contact-card .small{font-size:.9375rem;margin:0}
+.faq{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.faq li{background:var(--cream);border-radius:20px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.faq h3{font-size:1.1875rem;margin-bottom:6px}
+.faq p{margin:0 0 .6em;color:var(--ink-2)}
+.faq p:last-child{margin-bottom:0}
+.faq ul{margin:.2em 0 .6em;padding-left:1.2em;color:var(--ink-2)}
+.faq li li{margin:.25em 0;background:none;padding:0;box-shadow:none;border-radius:0}
+.faq li li::marker{color:var(--tangerine)}
+.path{font-weight:600;color:var(--ink)}
+
+/* Made by + footer */
+.madeby{display:flex;justify-content:center;padding:28px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+.madeby a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 8px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;font-size:.9375rem;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.madeby a:hover{box-shadow:inset 0 0 0 1.5px #D9C7B6}
+.madeby svg{width:28px;height:28px;flex:none}
+.site-foot{border-top:1px solid var(--line);background:var(--paper)}
+.site-foot .in{max-width:1080px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:4px;font-size:.9375rem;line-height:1.55;color:var(--ink-2)}
+.site-foot p{margin:0}
+.site-foot .links{display:flex;flex-wrap:wrap;align-items:center}
+.site-foot .links span{display:inline-flex;align-items:center}
+.site-foot .links .sep{white-space:pre;padding-inline:4px}
+.site-foot .links .contact{white-space:pre}
+.site-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500}
+
+/* Tablet and phone */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero-art{padding-block:4px 0}
+  .plate{width:min(400px,100%)}
+  .cards{grid-template-columns:minmax(0,1fr);gap:16px}
+  .card{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;padding:22px 20px}
+  .card .ico{margin:0;grid-row:span 3}
+  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+  .steps li{padding:2px 0 0 76px;min-height:56px}
+  .steps li:not(:last-child)::after{top:68px;bottom:-22px;left:27px;right:auto;border-top:0;border-left:2px dashed #E7B596}
+  .private-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .private-art{width:min(220px,62%)}
+  .price-card{grid-template-columns:minmax(0,1fr)}
+  .support-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .contact-card{position:static}
+}
+@media (max-width:640px){
+  .top-nav{margin-left:0;width:100%;gap:0 18px}
+}
+@media (max-width:520px){
+  h1{font-size:2.5rem}
+  .app-icon{width:72px;height:72px;border-radius:18px;margin-bottom:22px}
+  .soon{gap:10px;padding:9px 14px 9px 13px;font-size:.9375rem}
+  .phone{width:min(250px,70vw)}
+  .card{grid-template-columns:minmax(0,1fr)}
+  .card .ico{grid-row:auto;margin:0 0 16px;width:56px;height:56px;border-radius:16px}
+  .shot-list{gap:18px}
+  .shot-list li,.shot-list .phone{width:212px}
+  .shot-list .phone{border-radius:36px;padding:7px}
+  .shot-list .screen{border-radius:29px}
+  .faq li{padding:18px 18px}
+  .contact-card{padding:22px 18px}
+  .contact-card .btn{font-size:1rem;padding:10px 18px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .shots{scroll-behavior:smooth}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="in">
+    <a class="brand" href="https://senvista.ai/" aria-label="SENVISTA home"><svg class="bm" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#E2462B" d="M0.3,32c0,-17.51 14.19,-31.7 31.7,-31.7c17.51,0 31.7,14.19 31.7,31.7c0,17.51 -14.19,31.7 -31.7,31.7c-17.51,0 -31.7,-14.19 -31.7,-31.7zM32,60.7c13,0 23.98,-8.64 27.51,-20.5l-5.92,0c-3.4,8.95 -11.99,14.89 -21.59,14.89c-9.6,0 -18.19,-5.94 -21.59,-14.89h-5.92c3.53,11.86 14.51,20.5 27.51,20.5zM32,3.3c-13,0 -23.98,8.64 -27.51,20.5l5.92,0c3.4,-8.95 11.99,-14.89 21.59,-14.89c9.6,0 18.19,5.94 21.59,14.89h5.92c-3.53,-11.86 -14.51,-20.5 -27.51,-20.5zM32,9.91c-9.06,0 -17.17,5.53 -20.52,13.89h22.75l-4.3,8.6l-1.34,-3.54h-1.84l2.58,6.79h1.75l5.93,-11.85l15.51,0c-3.34,-8.36 -11.46,-13.89 -20.52,-13.89zM32,54.09c9.06,0 17.17,-5.53 20.52,-13.89l-41.04,0c3.34,8.36 11.46,13.89 20.52,13.89zM13.35,16.17l-0.38,0.42l-1.48,-2.68l0.46,-0.51l2.82,1.2l-0.39,0.43l-0.6,-0.27l-0.75,0.84zM12.79,15.17l0.54,-0.61l-1.17,-0.52zM15.53,13.92l-0.38,0.37l-1.98,-2.13l0.39,-0.36zM16.55,10.66c0.3,0 0.55,0.25 0.55,0.55c0,0.3 -0.25,0.55 -0.55,0.55c-0.3,0 -0.55,-0.25 -0.55,-0.55c0,-0.3 0.25,-0.55 0.55,-0.55zM19.69,10.86l-0.51,0.27l-0.5,-3.02l0.61,-0.33l2.26,2.08l-0.51,0.27l-0.48,-0.45l-0.98,0.53zM19.49,9.73l0.72,-0.39l-0.95,-0.88zM22.45,9.49l-0.49,0.19l-1.08,-2.69l1,-0.4c0.19,-0.07 0.36,-0.11 0.53,-0.1c0.17,0.01 0.32,0.07 0.45,0.16c0.13,0.09 0.23,0.23 0.3,0.41c0.07,0.18 0.09,0.35 0.06,0.51c-0.03,0.16 -0.1,0.3 -0.21,0.42c-0.11,0.13 -0.26,0.23 -0.44,0.3l-0.52,0.2zM21.55,7.23l0.33,0.83l0.52,-0.21c0.09,-0.03 0.16,-0.08 0.21,-0.15c0.05,-0.06 0.08,-0.13 0.09,-0.2c0.01,-0.08 0,-0.16 -0.03,-0.24c-0.03,-0.09 -0.08,-0.15 -0.14,-0.2c-0.06,-0.05 -0.13,-0.07 -0.21,-0.08c-0.08,-0.01 -0.16,0.01 -0.25,0.04zM24.95,8.58l-0.51,0.15l-0.78,-2.79l1.04,-0.3c0.19,-0.05 0.36,-0.07 0.53,-0.04c0.17,0.03 0.31,0.1 0.43,0.21c0.12,0.11 0.21,0.25 0.26,0.44c0.05,0.19 0.05,0.36 0,0.51c-0.05,0.15 -0.13,0.29 -0.25,0.4c-0.13,0.11 -0.29,0.19 -0.48,0.24l-0.53,0.15zM24.29,6.24l0.24,0.86l0.54,-0.15c0.09,-0.03 0.17,-0.07 0.23,-0.12c0.05,-0.05 0.09,-0.12 0.11,-0.2c0.02,-0.07 0.02,-0.15 0,-0.24c-0.03,-0.09 -0.07,-0.16 -0.12,-0.21c-0.06,-0.05 -0.13,-0.09 -0.2,-0.1c-0.08,-0.02 -0.17,-0.02 -0.26,0.01zM28.04,7.92c-0.19,0.03 -0.36,0.03 -0.52,-0.01c-0.17,-0.05 -0.32,-0.12 -0.45,-0.22c-0.13,-0.1 -0.24,-0.22 -0.31,-0.37l0.4,-0.26c0.09,0.15 0.21,0.26 0.36,0.33c0.15,0.07 0.3,0.1 0.47,0.07c0.09,-0.01 0.17,-0.04 0.23,-0.08c0.06,-0.05 0.11,-0.1 0.14,-0.15c0.03,-0.06 0.03,-0.13 0.02,-0.2c-0.01,-0.08 -0.05,-0.14 -0.11,-0.19c-0.06,-0.05 -0.14,-0.08 -0.24,-0.09l-0.58,-0.09c-0.23,-0.03 -0.42,-0.11 -0.56,-0.23c-0.13,-0.11 -0.22,-0.27 -0.25,-0.46c-0.03,-0.16 -0.01,-0.31 0.05,-0.45c0.06,-0.14 0.16,-0.26 0.29,-0.35c0.13,-0.09 0.29,-0.16 0.48,-0.19c0.17,-0.03 0.34,-0.02 0.49,0.01c0.15,0.04 0.29,0.1 0.41,0.19c0.12,0.09 0.22,0.2 0.29,0.34l-0.39,0.26c-0.08,-0.13 -0.18,-0.23 -0.31,-0.29c-0.13,-0.06 -0.26,-0.08 -0.41,-0.05c-0.09,0.01 -0.16,0.04 -0.23,0.08c-0.06,0.04 -0.1,0.09 -0.13,0.15c-0.03,0.06 -0.04,0.13 -0.03,0.2c0.01,0.08 0.05,0.14 0.11,0.19c0.07,0.05 0.15,0.09 0.26,0.1l0.56,0.08c0.24,0.04 0.43,0.11 0.56,0.22c0.13,0.11 0.22,0.27 0.25,0.46c0.03,0.16 0.01,0.31 -0.05,0.45c-0.07,0.14 -0.17,0.26 -0.3,0.36c-0.14,0.09 -0.31,0.16 -0.5,0.19zM31.3,5.56c0.3,0 0.55,0.25 0.55,0.55c0,0.3 -0.25,0.55 -0.55,0.55c-0.3,0 -0.55,-0.25 -0.55,-0.55c0,-0.3 0.25,-0.55 0.55,-0.55zM34.84,7.71l-0.6,-0.08l-0.37,-2.98l0.56,0.07l0.24,2.24l0.86,-2.08l0.54,0.07l0.25,2.25l0.84,-2.09l0.56,0.07l-1.17,2.77l-0.61,-0.09l-0.26,-2.13zM39.57,8.73l-1.85,-0.52l0.78,-2.79l1.85,0.52l-0.12,0.45l-1.35,-0.38l-0.2,0.72l1.27,0.35l-0.12,0.45l-1.27,-0.35l-0.21,0.72l1.35,0.38zM40.07,8.9l1.08,-2.7l1.13,0.46c0.18,0.07 0.32,0.16 0.42,0.27c0.1,0.11 0.16,0.24 0.19,0.38c0.03,0.14 0.01,0.29 -0.06,0.45c-0.05,0.12 -0.13,0.22 -0.24,0.3c-0.05,0.04 -0.11,0.07 -0.17,0.09c0.03,0.05 0.06,0.09 0.08,0.14c0.05,0.1 0.07,0.2 0.07,0.31c-0.01,0.11 -0.03,0.21 -0.07,0.31c-0.11,0.26 -0.27,0.43 -0.5,0.5c-0.23,0.08 -0.49,0.06 -0.79,-0.06zM41.05,7.87l-0.31,0.79l0.69,0.28c0.13,0.05 0.24,0.05 0.35,0.01c0.1,-0.04 0.18,-0.12 0.23,-0.24c0.05,-0.12 0.05,-0.23 0,-0.33c-0.05,-0.1 -0.14,-0.18 -0.27,-0.23zM41.47,6.82l-0.25,0.62l0.67,0.27c0.1,0.04 0.19,0.04 0.28,0.01c0.08,-0.03 0.14,-0.1 0.18,-0.2c0.04,-0.09 0.04,-0.18 0,-0.26c-0.04,-0.07 -0.11,-0.13 -0.21,-0.18zM43.56,10.51c-0.16,-0.09 -0.29,-0.2 -0.4,-0.33c-0.11,-0.13 -0.18,-0.28 -0.22,-0.44c-0.05,-0.16 -0.05,-0.32 -0.02,-0.49l0.48,0.04c-0.02,0.18 0.01,0.34 0.08,0.49c0.07,0.15 0.18,0.26 0.33,0.33c0.08,0.05 0.16,0.07 0.23,0.08c0.07,0.01 0.14,0 0.2,-0.03c0.06,-0.03 0.11,-0.07 0.14,-0.14c0.04,-0.07 0.05,-0.15 0.03,-0.22c-0.02,-0.07 -0.07,-0.15 -0.14,-0.23l-0.4,-0.42c-0.17,-0.17 -0.27,-0.34 -0.3,-0.52c-0.04,-0.17 -0.01,-0.34 0.08,-0.51c0.07,-0.15 0.18,-0.26 0.31,-0.33c0.13,-0.07 0.28,-0.11 0.45,-0.1c0.16,0.01 0.32,0.05 0.49,0.14c0.15,0.08 0.28,0.18 0.38,0.31c0.1,0.12 0.17,0.25 0.21,0.4c0.04,0.14 0.05,0.29 0.03,0.44l-0.48,-0.03c0.02,-0.15 0,-0.29 -0.06,-0.42c-0.07,-0.12 -0.17,-0.22 -0.3,-0.29c-0.07,-0.04 -0.15,-0.06 -0.23,-0.07c-0.07,-0.01 -0.14,0 -0.19,0.03c-0.06,0.03 -0.11,0.08 -0.14,0.14c-0.04,0.07 -0.05,0.15 -0.03,0.23c0.01,0.07 0.06,0.15 0.14,0.23l0.39,0.4c0.17,0.18 0.27,0.35 0.31,0.52c0.04,0.17 0.01,0.35 -0.08,0.52c-0.07,0.15 -0.18,0.25 -0.32,0.32c-0.13,0.07 -0.28,0.11 -0.45,0.1c-0.17,-0.01 -0.34,-0.06 -0.52,-0.15zM45.46,11.59l-0.44,-0.29l1.57,-2.44l0.44,0.29zM46.92,12.63l-0.43,-0.32l1.46,-1.95l-0.6,-0.45l0.28,-0.37l1.62,1.21l-0.28,0.38l-0.59,-0.45zM49.29,14.68l-1.42,-1.3l1.96,-2.14l1.42,1.3l-0.32,0.35l-1.03,-0.95l-0.5,0.55l0.97,0.89l-0.31,0.35l-0.97,-0.89l-0.52,0.55l1.04,0.95zM50.31,15.87c-0.12,-0.14 -0.21,-0.29 -0.26,-0.45c-0.05,-0.17 -0.07,-0.33 -0.06,-0.49c0.01,-0.17 0.06,-0.32 0.15,-0.47l0.44,0.2c-0.08,0.17 -0.11,0.33 -0.1,0.49c0.02,0.16 0.08,0.3 0.19,0.43c0.07,0.07 0.13,0.12 0.2,0.15c0.07,0.03 0.13,0.05 0.2,0.04c0.06,-0.01 0.12,-0.03 0.17,-0.08c0.07,-0.06 0.1,-0.13 0.11,-0.2c0.01,-0.07 0,-0.16 -0.05,-0.26l-0.24,-0.53c-0.09,-0.21 -0.13,-0.41 -0.1,-0.59c0.03,-0.18 0.12,-0.33 0.26,-0.46c0.13,-0.11 0.26,-0.17 0.41,-0.2c0.15,-0.02 0.3,0 0.45,0.06c0.15,0.07 0.29,0.17 0.41,0.31c0.12,0.13 0.2,0.27 0.25,0.42c0.05,0.15 0.07,0.3 0.06,0.45c-0.01,0.15 -0.05,0.29 -0.13,0.42l-0.43,-0.19c0.07,-0.14 0.1,-0.28 0.08,-0.42c-0.01,-0.14 -0.07,-0.26 -0.17,-0.37c-0.06,-0.07 -0.12,-0.12 -0.19,-0.15c-0.07,-0.03 -0.13,-0.05 -0.2,-0.04c-0.07,0.01 -0.13,0.04 -0.18,0.09c-0.06,0.05 -0.09,0.12 -0.1,0.2c-0.01,0.08 0,0.17 0.05,0.27l0.22,0.51c0.1,0.22 0.14,0.42 0.12,0.59c-0.03,0.18 -0.11,0.33 -0.26,0.46c-0.12,0.11 -0.26,0.17 -0.41,0.19c-0.15,0.02 -0.31,0 -0.46,-0.06c-0.15,-0.07 -0.3,-0.17 -0.43,-0.32zM11.2,49.78l-0.38,-0.43l2.82,-1.2l0.46,0.51l-1.48,2.68l-0.39,-0.42l0.33,-0.57l-0.76,-0.84zM12.25,49.31l0.55,0.61l0.64,-1.13zM15.17,53.57l-0.42,-0.32l1.74,-2.32l0.87,0.65c0.15,0.12 0.27,0.25 0.35,0.4c0.08,0.15 0.11,0.3 0.1,0.46c-0.01,0.16 -0.08,0.32 -0.2,0.48c-0.12,0.16 -0.26,0.27 -0.42,0.32c-0.16,0.05 -0.32,0.06 -0.49,0.02l-0.17,1.33l-0.48,-0.36l0.17,-1.22l-0.4,-0.3zM16.64,51.62l-0.54,0.72l0.44,0.33c0.08,0.06 0.16,0.1 0.24,0.11c0.07,0.01 0.15,0 0.22,-0.03c0.07,-0.03 0.14,-0.08 0.19,-0.15c0.05,-0.07 0.08,-0.15 0.09,-0.22c0.01,-0.08 0,-0.16 -0.03,-0.23c-0.03,-0.07 -0.09,-0.14 -0.17,-0.19zM20.2,56.73c-0.19,-0.09 -0.34,-0.21 -0.47,-0.35c-0.12,-0.15 -0.21,-0.31 -0.27,-0.49c-0.06,-0.18 -0.08,-0.37 -0.07,-0.56c0.01,-0.19 0.07,-0.39 0.16,-0.58c0.09,-0.19 0.21,-0.36 0.36,-0.49c0.14,-0.13 0.3,-0.23 0.48,-0.3c0.17,-0.06 0.36,-0.09 0.55,-0.08c0.19,0.01 0.37,0.06 0.56,0.15c0.19,0.09 0.35,0.21 0.46,0.34c0.12,0.13 0.21,0.28 0.26,0.43c0.05,0.15 0.07,0.3 0.05,0.45l-0.52,-0.01c0.01,-0.15 -0.02,-0.3 -0.09,-0.44c-0.08,-0.14 -0.2,-0.25 -0.37,-0.33c-0.16,-0.08 -0.32,-0.11 -0.48,-0.1c-0.17,0.02 -0.32,0.08 -0.45,0.18c-0.13,0.1 -0.24,0.24 -0.33,0.43c-0.09,0.18 -0.13,0.36 -0.13,0.53c0,0.17 0.05,0.32 0.14,0.46c0.09,0.13 0.21,0.24 0.37,0.32c0.17,0.08 0.33,0.11 0.49,0.08c0.16,-0.03 0.29,-0.09 0.4,-0.2l0.34,0.4c-0.11,0.11 -0.24,0.19 -0.39,0.24c-0.15,0.05 -0.32,0.08 -0.5,0.07c-0.18,-0.01 -0.36,-0.06 -0.55,-0.15zM24.45,58.3l-0.55,-0.14l1.69,-2.56l0.66,0.17l0.25,3.05l-0.56,-0.14l-0.04,-0.65l-1.09,-0.28zM25.07,57.33l0.8,0.21l-0.09,-1.3zM29.34,59.24l0.16,-2.89l0.94,0.05c0.31,0.02 0.57,0.1 0.79,0.23c0.22,0.13 0.39,0.31 0.5,0.54c0.11,0.22 0.16,0.47 0.14,0.76c-0.01,0.28 -0.09,0.53 -0.23,0.74c-0.13,0.21 -0.32,0.38 -0.55,0.49c-0.23,0.11 -0.5,0.15 -0.81,0.14zM30,56.84l-0.11,1.97l0.43,0.02c0.19,0.01 0.37,-0.02 0.52,-0.09c0.15,-0.07 0.26,-0.18 0.35,-0.33c0.09,-0.14 0.14,-0.31 0.15,-0.51c0.01,-0.2 -0.02,-0.38 -0.09,-0.53c-0.07,-0.15 -0.18,-0.26 -0.32,-0.35c-0.14,-0.09 -0.31,-0.14 -0.5,-0.15zM35.23,59.16l-0.53,0.06l-0.31,-2.89l0.53,-0.05zM38.56,58.56l-0.55,0.16l0.19,-3.07l0.66,-0.18l1.74,2.53l-0.56,0.15l-0.36,-0.54l-1.08,0.3zM38.62,57.42l0.78,-0.22l-0.71,-1.06zM41.33,58.36l-0.09,-0.24c0.07,-0.05 0.12,-0.11 0.15,-0.18c0.03,-0.07 0.04,-0.16 0.02,-0.26l-0.22,0.08l-0.19,-0.51l0.49,-0.18l0.11,0.32c0.08,0.21 0.1,0.4 0.05,0.56c-0.05,0.17 -0.15,0.3 -0.32,0.41zM48.4,53.95c-0.17,0.12 -0.34,0.2 -0.53,0.25c-0.19,0.04 -0.37,0.05 -0.56,0.02c-0.19,-0.03 -0.36,-0.1 -0.53,-0.2c-0.17,-0.11 -0.31,-0.25 -0.44,-0.42c-0.13,-0.17 -0.22,-0.35 -0.27,-0.54c-0.05,-0.19 -0.06,-0.37 -0.04,-0.56c0.03,-0.19 0.09,-0.36 0.19,-0.53c0.1,-0.16 0.23,-0.3 0.4,-0.43c0.17,-0.12 0.34,-0.2 0.51,-0.25c0.17,-0.04 0.34,-0.05 0.5,-0.02c0.16,0.03 0.3,0.08 0.42,0.16l-0.25,0.46c-0.13,-0.09 -0.27,-0.13 -0.43,-0.13c-0.16,0.01 -0.32,0.06 -0.47,0.17c-0.15,0.11 -0.25,0.24 -0.31,0.39c-0.06,0.15 -0.08,0.31 -0.05,0.48c0.03,0.17 0.11,0.33 0.23,0.49c0.12,0.16 0.26,0.28 0.41,0.36c0.15,0.07 0.3,0.1 0.47,0.09c0.16,-0.01 0.31,-0.07 0.46,-0.18c0.15,-0.11 0.24,-0.24 0.29,-0.39c0.05,-0.15 0.06,-0.31 0.01,-0.46l0.52,-0.1c0.04,0.14 0.05,0.29 0.02,0.45c-0.02,0.16 -0.08,0.32 -0.17,0.47c-0.09,0.15 -0.21,0.29 -0.38,0.42zM51.77,50.92l-0.39,0.42l-1.48,-2.68l0.46,-0.51l2.82,1.2l-0.38,0.43l-0.6,-0.27l-0.76,0.84zM51.2,49.92l0.55,-0.61l-1.19,-0.52zM10.5,35.49c0.39,-0.19 0.69,-0.45 0.91,-0.78c0.23,-0.33 0.34,-0.7 0.34,-1.13c0,-0.49 -0.15,-0.9 -0.44,-1.24c-0.29,-0.34 -0.73,-0.61 -1.32,-0.8l-1.4,-0.45c-0.22,-0.07 -0.39,-0.17 -0.5,-0.3c-0.11,-0.13 -0.17,-0.27 -0.17,-0.44c0,-0.16 0.04,-0.3 0.13,-0.42c0.09,-0.12 0.21,-0.21 0.36,-0.28c0.16,-0.06 0.34,-0.09 0.54,-0.09c0.35,0 0.67,0.09 0.94,0.28c0.27,0.19 0.48,0.46 0.62,0.8l1.24,-0.56c-0.14,-0.38 -0.35,-0.71 -0.62,-0.99c-0.27,-0.27 -0.59,-0.48 -0.96,-0.63c-0.37,-0.15 -0.78,-0.23 -1.22,-0.23c-0.49,0 -0.93,0.09 -1.32,0.28c-0.38,0.18 -0.68,0.43 -0.89,0.76c-0.21,0.33 -0.32,0.71 -0.32,1.14c0,0.49 0.15,0.91 0.45,1.26c0.29,0.35 0.73,0.62 1.31,0.81l1.43,0.47c0.22,0.07 0.38,0.16 0.49,0.28c0.11,0.13 0.16,0.27 0.16,0.44c0,0.16 -0.04,0.3 -0.13,0.41c-0.09,0.11 -0.2,0.2 -0.35,0.27c-0.15,0.06 -0.33,0.09 -0.54,0.09c-0.39,0 -0.75,-0.11 -1.08,-0.34c-0.32,-0.23 -0.57,-0.54 -0.76,-0.94l-1.24,0.56c0.15,0.42 0.36,0.78 0.65,1.09c0.29,0.31 0.64,0.54 1.04,0.71c0.4,0.17 0.83,0.25 1.29,0.25c0.51,0 0.97,-0.09 1.36,-0.28zM18.32,34.33h-3.39v-1.68h3.19v-1.32h-3.19v-1.66h3.39v-1.32h-4.91v7.3h4.91zM21.28,31.22l3.28,4.43h1.18v-7.3h-1.52v4.33l-3.29,-4.33h-1.17v7.3h1.52zM37.12,28.35h-1.52v7.3h1.52zM43.01,35.49c0.39,-0.19 0.69,-0.45 0.91,-0.78c0.23,-0.33 0.34,-0.7 0.34,-1.13c0,-0.49 -0.15,-0.9 -0.44,-1.24c-0.29,-0.34 -0.73,-0.61 -1.32,-0.8l-1.4,-0.45c-0.22,-0.07 -0.39,-0.17 -0.5,-0.3c-0.11,-0.13 -0.16,-0.27 -0.16,-0.44c0,-0.16 0.04,-0.3 0.12,-0.42c0.09,-0.12 0.21,-0.21 0.37,-0.28c0.15,-0.06 0.33,-0.09 0.53,-0.09c0.35,0 0.67,0.09 0.95,0.28c0.27,0.19 0.48,0.46 0.61,0.8l1.24,-0.56c-0.14,-0.38 -0.35,-0.71 -0.62,-0.99c-0.27,-0.27 -0.59,-0.48 -0.96,-0.63c-0.37,-0.15 -0.78,-0.23 -1.22,-0.23c-0.49,0 -0.93,0.09 -1.31,0.28c-0.39,0.18 -0.69,0.43 -0.9,0.76c-0.21,0.33 -0.31,0.71 -0.31,1.14c0,0.49 0.15,0.91 0.44,1.26c0.29,0.35 0.73,0.62 1.31,0.81l1.43,0.47c0.22,0.07 0.38,0.16 0.49,0.28c0.11,0.13 0.16,0.27 0.16,0.44c0,0.16 -0.04,0.3 -0.13,0.41c-0.09,0.11 -0.2,0.2 -0.35,0.27c-0.15,0.06 -0.33,0.09 -0.54,0.09c-0.39,0 -0.75,-0.11 -1.07,-0.34c-0.33,-0.23 -0.58,-0.54 -0.76,-0.94l-1.25,0.56c0.15,0.42 0.36,0.78 0.65,1.09c0.29,0.31 0.64,0.54 1.04,0.71c0.4,0.17 0.83,0.25 1.29,0.25c0.51,0 0.97,-0.09 1.36,-0.28zM48.75,29.67h1.82v-1.32h-5.19v1.32h1.85v5.98h1.52zM53.02,34.16h2.67l0.49,1.49h1.66l-2.47,-7.3h-2.02l-2.47,7.3h1.65zM54.36,30.02l0.91,2.82h-1.83zM34.58,23.1l3.77,-7.54l2.22,1.11l-3.21,6.43z"/></svg><svg class="bw" viewBox="-372.47 -100 744.94 100" aria-hidden="true" focusable="false"><path fill="#14171C" d="M-330.67,1.61c-6.26,0 -12.14,-1.14 -17.65,-3.42c-5.5,-2.28 -10.24,-5.52 -14.23,-9.73c-3.98,-4.21 -6.95,-9.17 -8.92,-14.9l17.04,-7.65c2.51,5.45 5.98,9.75 10.41,12.88c4.43,3.13 9.33,4.7 14.7,4.7c2.86,0 5.32,-0.45 7.38,-1.34c2.06,-0.89 3.67,-2.12 4.83,-3.69c1.17,-1.57 1.75,-3.42 1.75,-5.57c0,-2.33 -0.72,-4.32 -2.15,-5.98c-1.43,-1.65 -3.67,-2.97 -6.71,-3.96l-19.6,-6.44c-7.97,-2.59 -13.96,-6.28 -17.99,-11.07c-4.03,-4.79 -6.04,-10.54 -6.04,-17.25c0,-5.91 1.45,-11.1 4.36,-15.57c2.91,-4.47 6.99,-7.96 12.22,-10.47c5.23,-2.51 11.25,-3.76 18.05,-3.76c6,0 11.55,1.03 16.65,3.09c5.1,2.05 9.51,4.96 13.22,8.72c3.71,3.76 6.51,8.28 8.39,13.56l-16.91,7.65c-1.88,-4.65 -4.7,-8.3 -8.46,-10.94c-3.76,-2.64 -8.06,-3.96 -12.89,-3.96c-2.77,0 -5.23,0.45 -7.38,1.34c-2.15,0.89 -3.8,2.17 -4.97,3.83c-1.16,1.65 -1.74,3.55 -1.74,5.7c0,2.33 0.76,4.36 2.28,6.11c1.52,1.75 3.8,3.11 6.85,4.09l19.19,6.18c8.05,2.59 14.07,6.22 18.05,10.87c3.99,4.65 5.98,10.34 5.98,17.05c0,5.81 -1.52,10.98 -4.57,15.5c-3.04,4.52 -7.22,8.06 -12.55,10.61c-5.32,2.55 -11.52,3.82 -18.59,3.82zM-199.95,0h-67.25v-100h67.25v18.12h-46.44v22.69h43.76v18.12h-43.76v22.95h46.44zM-154.33,0h-20.81v-100h15.98l45.1,59.42l0,-59.42h20.8v100h-16.1l-44.97,-60.76zM72.61,0h-20.81v-100h20.81zM139.7,1.61c-6.27,0 -12.15,-1.14 -17.65,-3.42c-5.51,-2.28 -10.25,-5.52 -14.23,-9.73c-3.98,-4.21 -6.96,-9.17 -8.93,-14.9l17.05,-7.65c2.51,5.45 5.97,9.75 10.4,12.88c4.43,3.13 9.33,4.7 14.7,4.7c2.87,0 5.33,-0.45 7.39,-1.34c2.05,-0.89 3.66,-2.12 4.83,-3.69c1.16,-1.57 1.74,-3.42 1.74,-5.57c0,-2.33 -0.72,-4.32 -2.15,-5.98c-1.43,-1.65 -3.66,-2.97 -6.71,-3.96l-19.59,-6.44c-7.97,-2.59 -13.96,-6.28 -17.99,-11.07c-4.03,-4.79 -6.04,-10.54 -6.04,-17.25c0,-5.91 1.45,-11.1 4.36,-15.57c2.91,-4.47 6.98,-7.96 12.22,-10.47c5.23,-2.51 11.25,-3.76 18.05,-3.76c5.99,0 11.54,1.03 16.64,3.09c5.11,2.05 9.52,4.96 13.23,8.72c3.71,3.76 6.51,8.28 8.38,13.56l-16.91,7.65c-1.88,-4.65 -4.7,-8.3 -8.45,-10.94c-3.76,-2.64 -8.06,-3.96 -12.89,-3.96c-2.77,0 -5.23,0.45 -7.38,1.34c-2.15,0.89 -3.8,2.17 -4.97,3.83c-1.16,1.65 -1.74,3.55 -1.74,5.7c0,2.33 0.76,4.36 2.28,6.11c1.52,1.75 3.8,3.11 6.84,4.09l19.2,6.18c8.05,2.59 14.07,6.22 18.05,10.87c3.98,4.65 5.97,10.34 5.97,17.05c0,5.81 -1.52,10.98 -4.56,15.5c-3.04,4.52 -7.22,8.06 -12.55,10.61c-5.33,2.55 -11.52,3.82 -18.59,3.82zM241.96,0h-20.8v-81.88h-25.37v-18.12h71.14v18.12h-24.97zM298.72,0h-22.55l33.83,-100h27.65l33.82,100h-22.68l-6.71,-20.4h-36.65zM311.2,-38.52h25.1l-12.49,-38.58z"/><path fill="#E2462B" d="M-74.4 -93L-49.26 -93L-30.83 -44.49L32.03 -170.21L62.44 -155L-15.06 0L-39.06 0Z"/></svg></a>
+    <span class="crumb"><span aria-hidden="true">/</span><img src="/ninetofit/assets/app-icon-192.png" alt="" width="24" height="24"><span aria-current="page">NineToFit</span></span>
+    <nav class="top-nav" aria-label="NineToFit pages"><a href="#support">Support</a><a href="/ninetofit/privacy/">Privacy</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <img class="app-icon" src="/ninetofit/assets/app-icon-192.png" srcset="/ninetofit/assets/app-icon-192.png 192w, /ninetofit/assets/app-icon-512.png 512w" sizes="(max-width: 520px) 72px, 84px" alt="NineToFit app icon" width="84" height="84">
+        <h1 id="hero-h"><span>Lunch that fits your goal,</span> <span class="accent">close to your desk.</span></h1>
+        <p class="lede">A calorie tracker built for your <span class="nw">9-to-5:</span> see what you have left today, find nearby food that fits, snap a meal for an AI estimate, and log it in a tap.</p>
+        <div class="get">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=ai.senvista.ninetofit" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3.2v13.6c0 .6.6.9 1.1.6l11-6.8c.5-.3.5-.9 0-1.2l-11-6.8C5.6 2.3 5 2.6 5 3.2z" fill="currentColor"/></svg>Get it on Google Play<span class="sr-only"> (opens in a new tab)</span></a>
+          <!-- APP STORE LINK: when NineToFit is live on the App Store, replace the <span class="soon"> below with
+               an <a class="btn"> "Download on the App Store" link (same markup as the Google Play button) and change "Android phones in the US" in the note to "Android and iPhone in the US". -->
+          <span class="soon"><span class="dot" aria-hidden="true"></span>Coming soon to iPhone</span>
+        </div>
+        <p class="hero-links">Free to download · Android phones in the US · <a href="#support">Help and contact</a></p>
+      </div>
+      <div class="hero-art">
+        <svg class="plate" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-plate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFB547"/><stop offset=".52" stop-color="#FF6A3D"/><stop offset="1" stop-color="#FF4F7B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="240" cy="240" r="200" fill="url(#g-plate)"/>
+          <circle cx="240" cy="240" r="164" fill="none" stroke="#FFF7EE" stroke-opacity=".5" stroke-width="3"/>
+          <circle cx="240" cy="58" r="7" fill="#FFF7EE"/>
+          <circle cx="422" cy="240" r="7" fill="#FFF7EE"/>
+          <circle cx="240" cy="422" r="7" fill="#FFF7EE"/>
+          <circle cx="58" cy="240" r="7" fill="#FFF7EE"/>
+          <circle cx="52" cy="88" r="11" fill="#7B5CFF"/>
+          <rect x="414" y="70" width="20" height="20" rx="6" fill="#14B8A6" transform="rotate(18 424 80)"/>
+          <circle cx="446" cy="396" r="13" fill="#FFC531"/>
+          <circle cx="30" cy="378" r="8" fill="#3BA6FF"/>
+        </svg>
+        <div class="phone">
+          <div class="screen"><img src="/ninetofit/assets/screen-today.jpg" alt="NineToFit Today screen in the evening: 780 calories left, protein, carbs and fat bars, a Find my dinner nearby button with a 780-calorie budget within 3 miles of Office, Snap a meal and Quick add buttons, and the breakfast and lunch already logged" width="712" height="1531" fetchpriority="high"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 id="features-h">What NineToFit does</h2>
+      <ul class="cards">
+        <li class="card">
+          <span class="ico ico-tan" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M16 29.5s-9.5-8.4-9.5-16a9.5 9.5 0 0 1 19 0c0 7.6-9.5 16-9.5 16z"/>
+              <path d="M11.6 8.4v3.4a1.7 1.7 0 0 0 3.4 0V8.4M13.3 8.4v3M13.3 13.5v5"/>
+              <path d="M20.2 18.5V8.4c-1.9.9-2.6 3-2.6 5.6h2.6"/>
+            </svg>
+          </span>
+          <h3>Food nearby that fits</h3>
+          <p>Tap one button to see restaurants, fast food places and cafes around you, from OpenStreetMap. For about 30 restaurant chains, NineToFit uses each chain's published nutrition information and suggests menu picks that fit the calories you have left.</p>
+          <p>Don't want to share your location? Type an address or ZIP code and save it as your Office or Home spot.</p>
+        </li>
+        <li class="card">
+          <span class="ico ico-grape" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M4.5 13a3 3 0 0 1 3-3h3.2l2.1-3.2h6.4l2.1 3.2h3.2a3 3 0 0 1 3 3v11.2a3 3 0 0 1-3 3h-17a3 3 0 0 1-3-3z"/>
+              <circle cx="16" cy="18.4" r="5"/>
+              <path d="M26.6 2.6l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor" stroke-width="1.2"/>
+            </svg>
+          </span>
+          <h3>Snap a meal for an AI estimate</h3>
+          <p>Take or pick a photo of your meal to get an AI estimate of its calories, protein, carbs and fat. Add a short note to help the estimate, and review or change anything before you save it.</p>
+          <p>Snap needs a free account (email and a 6-digit code, no password). Each account gets 5 free Snap estimates.</p>
+        </li>
+        <li class="card">
+          <span class="ico ico-sun" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M8 3.5h11.5l5.5 5.5v19.5H8z"/>
+              <path d="M19.5 3.5V9H25"/>
+              <path d="M12 14h9M12 18.5h9M12 23h5.5"/>
+            </svg>
+          </span>
+          <h3>Read a menu <span class="tag">Premium</span></h3>
+          <p>At a restaurant without nutrition info, photograph up to 3 menu pages. NineToFit gives each dish an AI calorie range with protein, carbs and fat, and points out the ones that fit your calories left.</p>
+          <p>Your first menu read is free when you sign in; after that, menu reads are part of Premium.</p>
+        </li>
+        <li class="card">
+          <span class="ico ico-sky" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M16 4.5a11.5 11.5 0 1 1-11.5 11.5"/>
+              <path d="M16 4.5A11.5 11.5 0 0 0 4.5 16" stroke-dasharray="2 3.2"/>
+              <path d="M12 16.5l3 3 5.5-6"/>
+            </svg>
+          </span>
+          <h3>Today at a glance</h3>
+          <p>See the calories you have left today, your protein, carbs and fat, and the meals you have logged so far.</p>
+        </li>
+        <li class="card">
+          <span class="ico ico-mint" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="4.5" y="3.5" width="23" height="25" rx="5"/>
+              <path d="M9.2 10.6l1.8 1.8 3.2-3.6M17.4 11h5.6"/>
+              <path d="M9.2 17.6l1.8 1.8 3.2-3.6M17.4 18h5.6"/>
+              <path d="M10 23.5h3.4M17.4 23.5h4"/>
+            </svg>
+          </span>
+          <h3>Journal and weigh-ins</h3>
+          <p>Log a restaurant pick in a tap, or use Quick add to enter a meal yourself. Look back at past days, see your week at a glance, and record your weight to follow your trend.</p>
+        </li>
+        <li class="card">
+          <span class="ico ico-tan" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="4.5" y="9.5" width="23" height="17" rx="3.5"/>
+              <path d="M12 9.5V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5"/>
+              <path d="M4.5 16.5h23"/>
+              <path d="M14 16.5v2.5h4v-2.5"/>
+            </svg>
+          </span>
+          <h3>Built around your workday</h3>
+          <p>Tell NineToFit when you eat lunch, whether you eat breakfast and how you usually get lunch. Pick an eating style if you like, such as vegetarian, vegan or Mediterranean, with an optional low-carb or keto limit, or put protein first.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><p><strong>Set your goal.</strong> Choose to lose, maintain or gain weight, then enter your age, height, weight, activity level and weekly pace. NineToFit sets a daily calorie target with built-in safety limits, such as calorie floors and a cap on weekly pace.</p></li>
+        <li><p><strong>Find food or snap your plate.</strong> Check what's nearby that fits, take a photo of what you're eating, or read the menu where there's no nutrition info.</p></li>
+        <li><p><strong>Log it and get back to work.</strong> Save the meal to your journal and watch your day and week add up.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="screens" aria-labelledby="screens-h">
+    <div class="wrap">
+      <h2 id="screens-h">Screenshots</h2>
+      <p class="sub">From the Android app, with sample data and a public spot near Bryant Park, New York, as the Office.</p>
+    </div>
+    <div class="shots" tabindex="0" role="region" aria-label="Screenshots, scroll sideways">
+      <ul class="shot-list">
+        <li><div class="phone"><div class="screen"><img src="/ninetofit/assets/shot-today.jpg" alt="Today screen: 780 calories left, protein, carbs and fat bars, a Find my dinner nearby button, Snap a meal and Quick add, and today's breakfast and lunch" width="712" height="1440" loading="lazy" decoding="async"></div></div><p class="cap"><strong>Today</strong>What you have left, at a glance</p></li>
+        <li><div class="phone"><div class="screen"><img src="/ninetofit/assets/shot-nearby.jpg" alt="Dinner near Office list: places within 1 mile of Bryant Park, New York, with a top pick at CAVA, the Double Chicken SuperGreens Bowl at 695 calories, which fits a 780-calorie dinner, and an Add to journal button" width="712" height="1440" loading="lazy" decoding="async"></div></div><p class="cap"><strong>Nearby</strong>Places around you, with a top pick that fits</p></li>
+        <li><div class="phone"><div class="screen"><img src="/ninetofit/assets/shot-picks.jpg" alt="CAVA restaurant screen: 0.2 miles from Office, Directions, and menu picks for a 780-calorie dinner, each with calories, protein, carbs and fat and an I'll have this button" width="712" height="1440" loading="lazy" decoding="async"></div></div><p class="cap"><strong>Restaurant picks</strong>From the chain's published nutrition info</p></li>
+        <li><div class="phone"><div class="screen"><img src="/ninetofit/assets/shot-snap.jpg" alt="Snap a meal result: a photo of a teriyaki chicken bento, an AI estimate of 614 calories with protein, carbs and fat, a medium confidence label, a note on what the AI assumed, portion buttons and Add to journal" width="712" height="1440" loading="lazy" decoding="async"></div></div><p class="cap"><strong>Snap a meal</strong>An AI estimate you can check and adjust</p></li>
+        <li><div class="phone"><div class="screen"><img src="/ninetofit/assets/shot-menu.jpg" alt="A restaurant with no nutrition info yet: a Menu estimates card with a Read the menu button for up to 3 pages, plus Snap a meal and Quick add" width="712" height="1440" loading="lazy" decoding="async"></div></div><p class="cap"><strong>No nutrition info?</strong>Read the menu (Premium; first read free)</p></li>
+        <li><div class="phone"><div class="screen"><img src="/ninetofit/assets/shot-menu-read.jpg" alt="Menu read results: dishes that fit a 780-calorie dinner, each with an AI calorie range and protein, carbs and fat, followed by all dishes from the menu" width="712" height="1440" loading="lazy" decoding="async"></div></div><p class="cap"><strong>Menu read</strong>An AI calorie range for each dish</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section private" aria-labelledby="private-h">
+    <div class="wrap private-grid">
+      <svg class="private-art" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
+        <circle cx="140" cy="140" r="128" fill="#2C2147"/>
+        <circle cx="140" cy="140" r="128" fill="none" stroke="#3E3163" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <rect x="84" y="36" width="112" height="204" rx="24" fill="#FFF7EE"/>
+        <rect x="124" y="45" width="32" height="6" rx="3" fill="#E6D9CB"/>
+        <circle cx="112" cy="78" r="12" fill="#FFC531"/>
+        <rect x="132" y="70" width="46" height="7" rx="3.5" fill="#D9CCE8"/>
+        <rect x="132" y="82" width="30" height="6" rx="3" fill="#ECE3F4"/>
+        <rect x="100" y="106" width="80" height="28" rx="9" fill="#EEE9FF"/>
+        <rect x="108" y="114" width="12" height="12" rx="4" fill="#7B5CFF"/>
+        <rect x="126" y="117" width="40" height="6" rx="3" fill="#B9A9F5"/>
+        <rect x="100" y="142" width="80" height="28" rx="9" fill="#DAF5F0"/>
+        <rect x="108" y="150" width="12" height="12" rx="4" fill="#14B8A6"/>
+        <rect x="126" y="153" width="34" height="6" rx="3" fill="#8FDCCF"/>
+        <path d="M102 214l16-12 14 6 18-16 14 8 16-14" fill="none" stroke="#FF6A3D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M206 150l34 12.5v25.5c0 23-15 37.5-34 46-19-8.5-34-23-34-46v-25.5z" fill="#FF6A3D" stroke="#1F1534" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M191 190l10.5 10.5 20-21" fill="none" stroke="#2A1203" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="private-copy">
+        <h2 id="private-h">Private by design</h2>
+        <ul>
+          <li>No account needed, except for Snap, menu reads and Premium.</li>
+          <li>Your profile, food journal and weigh-ins are stored on your phone, not on our servers.</li>
+          <li>Your location is rounded before a search leaves your phone.</li>
+          <li>Snap and menu photos go to our AI provider, Anthropic, only to make the estimate, without your email or location. The app asks before it sends the first photo, and our server doesn't keep them.</li>
+          <li>No ads, no analytics and no tracking. We don't sell your data.</li>
+        </ul>
+        <p class="cta"><a class="btn" href="/ninetofit/privacy/">Read our privacy policy<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <h2 id="pricing-h">Pricing</h2>
+      <div class="price-card">
+        <div>
+          <p class="price-lead"><strong>Free to download.</strong></p>
+          <p class="price-free">Restaurant picks, Quick add, your journal and weigh-ins never need Premium.</p>
+        </div>
+        <div class="price-body">
+          <p><strong>NineToFit Premium</strong> is an optional subscription:</p>
+          <ul class="plans">
+            <li><span class="amt">$2.99</span><span class="per">per month</span></li>
+            <li><span class="amt">$19.99</span><span class="per">per year</span></li>
+          </ul>
+          <ul>
+            <li>No lifetime limit on Snap estimates (still up to 5 a day). Free accounts get 5 in total.</li>
+            <li>Up to 2 menu reads a day.</li>
+          </ul>
+          <p>Eligible new subscribers get the first week free. After the free week, Premium is $2.99 a month or $19.99 a year and renews automatically until you cancel. On iPhone, it renews unless you cancel at least 24 hours before the period ends.</p>
+          <p>You buy Premium in the app through Google Play on Android, or the App Store on iPhone, and you need to be signed in. It renews automatically until you cancel in that store.</p>
+          <p class="note">You manage and cancel Premium in Google Play or the App Store, not with us. Deleting your account or the app doesn't cancel it. See <a href="#faq-cancel">how to cancel</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section support" id="support" aria-labelledby="support-h">
+    <div class="wrap">
+      <h2 id="support-h">Support</h2>
+      <div class="support-grid">
+        <aside class="contact-card" aria-labelledby="contact-h">
+          <h3 id="contact-h">Contact us</h3>
+          <p>Questions, problems or feedback about NineToFit? Email us.</p>
+          <a class="btn" href="mailto:app@senvista.ai?subject=NineToFit%20support">app@senvista.ai</a>
+          <p class="small">For a privacy question or request, use the subject "Privacy request." NineToFit is made by SENVISTA LLC.</p>
+        </aside>
+        <div>
+          <h3 class="sr-only">Common questions</h3>
+          <ul class="faq">
+            <li id="faq-cancel">
+              <h3>How do I cancel or manage Premium?</h3>
+              <ul>
+                <li><strong>Android:</strong> open the Google Play Store app, then <span class="path">Payments &amp; subscriptions &gt; Subscriptions</span>.</li>
+                <li><strong>iPhone:</strong> open <span class="path">Settings &gt; your name &gt; Subscriptions</span>.</li>
+                <li>In NineToFit, you can also tap <span class="path">Manage subscription</span> on the Premium screen (Me tab &gt; Account).</li>
+              </ul>
+              <p>Premium then lasts until the end of the period you paid for. Deleting your account or the app doesn't cancel a subscription.</p>
+            </li>
+            <li>
+              <h3>I got a new phone or reinstalled. How do I get Premium back?</h3>
+              <p>Sign in with the same NineToFit account and Premium comes back with it. If it doesn't, or if you're signed in with a different NineToFit account, open the Premium screen (Me tab &gt; Account) and tap <span class="path">Restore purchases</span>. It asks Google Play or the App Store for your subscription and attaches it to the account you're signed in with.</p>
+            </li>
+            <li>
+              <h3>How do I get a refund?</h3>
+              <p>On Android, refunds follow Google Play's refund policies: you can ask Google Play, or email us. On iPhone, Apple handles refunds: you can ask Apple at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>. We can't refund App Store purchases ourselves, but you can email us with questions.</p>
+            </li>
+            <li>
+              <h3>Do I need an account?</h3>
+              <p>No. Nearby restaurant picks, Quick add and your food journal work without one. You need an account only for Snap, menu reads and Premium. You sign in with your email address and a 6-digit code that we email you. There's no password.</p>
+            </li>
+            <li>
+              <h3>How do I delete my account?</h3>
+              <p>In the app, go to <span class="path">Me tab &gt; Account &gt; Delete account</span> and confirm. You need to be signed in and online. You can also ask us by email. If you have Premium, cancel it first. See <a href="/ninetofit/delete-account/">Delete your NineToFit account</a> for the steps and what we delete and keep.</p>
+            </li>
+            <li>
+              <h3>Where is my data stored?</h3>
+              <p>Your profile, food journal and weigh-ins are stored on your phone, not on our servers, and they aren't part of your account. To remove them, use <span class="path">Reset everything</span> (Me tab, under Data) or uninstall the app. The <a href="/ninetofit/privacy/">privacy policy</a> explains what is sent, when and why.</p>
+            </li>
+            <li>
+              <h3>Can I use it without sharing my location?</h3>
+              <p>Yes. Type an address, city or ZIP code under <span class="path">Search location</span> on the Me tab, save it as your spot, and search from there. When you do share your location, it's rounded before a search leaves your phone, and it's used only while you're using the app.</p>
+            </li>
+            <li>
+              <h3>How accurate are the numbers?</h3>
+              <p>NineToFit gives estimates only and isn't medical advice. AI estimates and restaurant nutrition figures can be wrong, so check them. Ask a doctor or registered dietitian for medical advice and before you change how you eat, especially if you're pregnant or have a medical condition.</p>
+            </li>
+            <li>
+              <h3>Who is NineToFit for?</h3>
+              <p>Adults 18 and over in the United States.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="madeby">
+    <a href="https://senvista.ai/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#E2462B" d="M36.79,8.48c-1.55,-0.31 -3.15,-0.48 -4.79,-0.48c-13.25,0 -24,10.75 -24,24c0,13.25 10.75,24 24,24c13.25,0 24,-10.75 24,-24c0,-5.07 -1.57,-9.78 -4.26,-13.66l3.94,-7.87c5.17,5.68 8.32,13.24 8.32,21.53c0,17.67 -14.33,32 -32,32c-17.67,0 -32,-14.33 -32,-32c0,-17.67 14.33,-32 32,-32c2.93,0 5.77,0.39 8.46,1.13zM16,24h8.43l3.8,11.41l16.41,-32.82c2.8,1.2 5.39,2.8 7.71,4.71l-20.35,40.7h-8z"/></svg>NineToFit is made by SENVISTA</a>
+  </div>
+  <div class="site-foot">
+    <div class="in">
+      <p class="links"><a href="/ninetofit/privacy/">Privacy policy</a><span class="sep"> · </span><a href="/ninetofit/delete-account/">Delete your account</a><span class="sep"> · </span><a href="#support">Support</a><span class="sep"> · </span><span class="contact">Contact: <a href="mailto:app@senvista.ai">app@senvista.ai</a></span></p>
+      <p>NineToFit gives estimates only and isn't medical advice. For adults 18 and over.</p>
+      <p>Restaurant listings © OpenStreetMap contributors. Restaurant names belong to their owners. NineToFit isn't affiliated with any restaurant. Google Play is a trademark of Google LLC.</p>
+      <p>© 2026 SENVISTA LLC</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
